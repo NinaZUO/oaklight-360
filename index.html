@@ -259,8 +259,34 @@ body.walkthrough{overflow:hidden;overscroll-behavior:none;background:#33382d}
   #walk #wc-states.five button{font-size:12px;padding:0 6px}
 }
 
+
+#walk #wc-modal[data-panel=elevation]{width:min(625px,100%);padding:18px 22px 19px}
+#walk #wc-modal[data-panel=elevation]:has([data-style=sofa]){width:min(800px,100%)}
+#wc-elevation-images{display:flex;justify-content:center;align-items:center;gap:1%;height:clamp(210px,min(63dvh,105vw),720px);border-radius:11px;overflow:hidden;background:#ece7de}
+#wc-elevation[data-style=sofa] #wc-elevation-images{height:auto;aspect-ratio:1.5;max-height:62dvh;max-width:100%;margin:auto}
+#walk #wc-elevation-images img{min-width:0;height:100%;max-width:100%;object-fit:contain;display:block}
+#wc-elevation-modes{display:flex;gap:6px;justify-content:center;margin:14px 0 9px}
+#walk #wc-elevation-modes button{display:inline-flex;white-space:nowrap;font-size:14px;padding:9px 17px;background:#edeee6;color:var(--wc-deep);border-radius:22px}
+#walk #wc-elevation-modes button[aria-pressed=true]{color:#fff;background:var(--wc-deep)}
+#wc-elevation-note{font-size:13px;text-align:center;color:#475248;line-height:1.55}
+@media(max-width:540px){
+  #walk #wc-modal[data-panel=elevation]{padding:14px}
+  #walk #wc-elevation-modes button{font-size:12px;padding:9px 11px}
+  #wc-elevation-note{font-size:12px}
+}
+@media(max-width:365px){#walk #wc-elevation-modes button{font-size:12px;padding:8px 8px}}
+@media(max-height:550px) and (min-aspect-ratio:13/10){
+ #walk #wc-modal[data-panel=elevation]{padding:12px 17px}
+ #walk #wc-modal[data-panel=elevation] .wc-head{margin-bottom:5px}
+ #wc-elevation{display:grid;grid-template-columns:minmax(0,1fr) 175px;gap:10px;align-items:center}
+ #wc-elevation #wc-elevation-images{height:min(297px,65dvh);grid-row:1/3}
+ #wc-elevation-modes{flex-direction:column;align-items:stretch;margin:0}
+ #walk #wc-elevation-modes button{justify-content:center;font-size:12px;padding:7px}
+ #wc-elevation-note{font-size:12px}
+}
+
 </style>
-<link rel="preload" href="assets/28429c90972396b.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/66a9eddc738f05f.webp" as="image" fetchpriority="high">
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
@@ -306,7 +332,7 @@ body.walkthrough{overflow:hidden;overscroll-behavior:none;background:#33382d}
   <div id="wc-paths" role="group" aria-label="步行到相邻位置"></div>
   <button id="wc-around" class="wc-key" hidden></button>
   <div id="wc-top">
-   <div class="wc-brand"><svg class="wc-mark" aria-hidden="true"><use href="#g-mark"/></svg><div><div class="wc-brand-name">白橡与日光</div><div class="wc-letter">INTERIOR　/　360°</div></div></div>
+   <div class="wc-brand"><svg class="wc-mark" aria-hidden="true"><use href="#g-mark"/></svg><div><div class="wc-brand-name">白橡与日光</div><div class="wc-letter">全景小样　/　360°</div></div></div>
    <div class="wc-actions">
     <button id="wc-photo" class="wc-key" title="同一空间的效果图与收纳细节" aria-label="查看效果图"><svg><use href="#g-images"/></svg><span>效果图</span></button>
     <button id="wc-share" class="wc-key wc-square" aria-label="分享当前视角" title="分享当前视角"><svg><use href="#g-share"/></svg></button>
@@ -353,10 +379,15 @@ body.walkthrough{overflow:hidden;overscroll-behavior:none;background:#33382d}
      <div id="wc-plan"><img alt="全屋平面与全景位置" draggable="false" id="wc-plan-img"><div id="wc-marks"></div></div>
      <div id="wc-room-index"></div>
     </div>
+    <div id="wc-elevation" hidden>
+      <div id="wc-elevation-images"></div>
+      <div id="wc-elevation-modes" role="group" aria-label="切换正面图"></div>
+      <div id="wc-elevation-note" aria-live="polite"></div>
+    </div>
     <div id="wc-assist" hidden>
       <div class="wc-guide"><svg><use href="#g-rotate"/></svg><div><strong>拖动画面转身</strong><p>滚轮或双指可以缩放。想慢慢看一圈，点右下角的环视图标。</p></div></div>
       <div class="wc-guide"><svg><use href="#g-jump"/></svg><div><strong>跟着箭头走</strong><p>地面箭头通往相邻位置。点底部房间名或平面图能直接选位置。回转箭头可以退回上个位置。</p></div></div>
-      <div class="wc-guide"><svg><use href="#g-box"/></svg><div><strong>试开柜门，换一盏灯</strong><p>在玄关可以抽出换鞋凳，家政区可以试开洗衣机门。餐椅座位能开冰箱，餐厨门口能切换餐桌的三种摆法。</p></div></div>
+      <div class="wc-guide"><svg><use href="#g-box"/></svg><div><strong>试开柜门，看看变化</strong><p>客厅中央可对比两款白色实木沙发，夜景采用软扶手款。玄关可抽出换鞋凳，主卫可翻起淋浴凳。衣帽间和次卧能分区开门，点「看正面」看完整分区。餐厨门口可以切换三种桌形。</p></div></div>
       <div id="wc-shortcuts">方向键环视　·　W 向前　·　H 隐藏界面　·　M 平面图</div>
       <p class="wc-source">全景由 Blender 室内模型渲染。家具与窗外景色用于设计预览。木纹、布料与室外环境来自 Poly Haven 的 CC0 素材。</p>
     </div>
@@ -370,7 +401,7 @@ body.walkthrough{overflow:hidden;overscroll-behavior:none;background:#33382d}
 
 <noscript>请在浏览器中打开 JavaScript 以使用 360° 漫游。</noscript>
 <script>
-const data={"hosted":true,"urls":{"vPE":"assets/0072010ebe2aeee.webp","PE":"assets/403057c6fa5b29c.webp","vP1":"assets/28429c90972396b.webp","P1":"assets/8e406e4e92f277b.webp","vP4":"assets/2b3fc6d43c26ebf.webp","P4":"assets/723ab64e39db83f.webp","vP3":"assets/89bb318a9a3ec33.webp","P3":"assets/be86f3092ceb660.webp","vP2":"assets/8177f966a330f7c.webp","P2":"assets/fffea1e86fde2bb.webp","vP5":"assets/f159e9349f1c57d.webp","P5":"assets/520d5d27d6726fc.webp","vP6":"assets/5f43759b0b5305e.webp","P6":"assets/8aac603f11309fa.webp","vPD":"assets/9d297196ef5b59c.webp","PD":"assets/97f60652252fbf9.webp","vP7":"assets/b53609bd3b1030f.webp","P7":"assets/1c86abf4c772b21.webp","vP9":"assets/561563548088677.webp","P9":"assets/77316de0e6ee0f9.webp","vPB":"assets/c367fff55d4b68c.webp","PB":"assets/1de301a4230bbd4.webp","vP8":"assets/d9340a4f1255c0d.webp","P8":"assets/750a94ef77c4ab8.webp","vPA":"assets/cae20869d8afa9c.webp","PA":"assets/0f784c1ac6857b2.webp","vPC":"assets/bc6f71c489f6aac.webp","PC":"assets/e9aa7ca3ba26a55.webp","vP0":"assets/f7420d4c78b1b31.webp","P0":"assets/8cc942d51a8fd6a.webp","vPT":"assets/0ce733e23a554ef.webp","PT":"assets/a93468614c01b31.webp","vPF":"assets/70fbf1db528a0e7.webp","PF":"assets/802a75ad6cbb052.webp","vPK":"assets/a5a100891df7dcb.webp","PK":"assets/a0bd30dab6b2277.webp","vPH":"assets/9599278a93cb511.webp","PH":"assets/71ac7b43d910a28.webp","vPM":"assets/61e55de4bc8a140.webp","PM":"assets/51104e282ea81d8.webp","vPS":"assets/35a193476925be5.webp","PS":"assets/3fd91c538270598.webp","vPQ":"assets/e9131c7e856e241.webp","PQ":"assets/9741bac6d2587b6.webp","vPV":"assets/803ee92ea810f93.webp","PV":"assets/24dcd5fd21ce87c.webp","vPJ":"assets/6ee6a5d6c149585.webp","PJ":"assets/72e9865a5e57d29.webp","vP1o":"assets/06b788c9b030415.webp","P1o":"assets/1579d9197fa9e60.webp","vPEo":"assets/554f2f61a956b48.webp","PEo":"assets/4309136e6b05c0e.webp","vPEb":"assets/12b0ac51a1501b6.webp","PEb":"assets/86baf46e53ee52e.webp","vP3o":"assets/f0a18f8ae767d8d.webp","P3o":"assets/90052f28bb56691.webp","vP4o":"assets/bce6c78d0a22827.webp","P4o":"assets/289f17332047cf7.webp","vP2o":"assets/13cc5ebaaeee0b1.webp","P2o":"assets/fd9a70ec0fa48fa.webp","vP2d":"assets/79a19a862bdb786.webp","P2d":"assets/8e17e115725f768.webp","vP5o":"assets/d7b79c353457f4b.webp","P5o":"assets/cdb5a80fced9174.webp","vP6o":"assets/5eff65e53aaa2ab.webp","P6o":"assets/dda42e8d46147f6.webp","vP7o":"assets/a3d58ce716c6599.webp","P7o":"assets/5d53f97571f6cac.webp","vP6w":"assets/3a50a9059776c6e.webp","P6w":"assets/b542f552fb4864f.webp","vPVi":"assets/2a6600d86a4e279.webp","PVi":"assets/5352f91dabd9bc2.webp","vP9o":"assets/717626d8e243049.webp","P9o":"assets/c3953469a8ef3f8.webp","vP8o":"assets/e1b900eb06c2127.webp","P8o":"assets/055abe9e5eb641a.webp","vPAo":"assets/ff763311fe9446a.webp","PAo":"assets/dc16e1fdf4bc8a6.webp","vPSo":"assets/3436080cbe95bc3.webp","PSo":"assets/026472d4410c9eb.webp","vPBo":"assets/e19bf3e196cd045.webp","PBo":"assets/643129feb48b331.webp","vPCo":"assets/2f7efce1e2e3a5f.webp","PCo":"assets/ad4c9851db6b08c.webp","vPKo":"assets/3c0b993a6aeb237.webp","PKo":"assets/1c9c0314e94d234.webp","vP8r":"assets/b99103b006afae2.webp","P8r":"assets/038ed8af04b7c2c.webp","vP9r":"assets/ae4ba3041e62633.webp","P9r":"assets/c770df847f5de0f.webp","vPEt":"assets/733828dec025aa1.webp","PEt":"assets/065912b55dc20f9.webp","vPEf":"assets/fccdac5097f60f7.webp","PEf":"assets/39f9e3088d1728d.webp","vPFt":"assets/53564e238c1c2cf.webp","PFt":"assets/cac0fe7cb5355df.webp","vPFf":"assets/380e9aa1338fd45.webp","PFf":"assets/ab2397184e59598.webp","vP0o":"assets/b86e34e10295862.webp","P0o":"assets/cea1f4ad6318665.webp","vPVo":"assets/381fdd5aa665d00.webp","PVo":"assets/abdc917b3014a90.webp","vPJo":"assets/782d9143b618bd7.webp","PJo":"assets/3a8f6c517fc9b9c.webp","vPMc":"assets/69d537a63cd824c.webp","PMc":"assets/bd11572289ef828.webp","vPQo":"assets/db057e30d07b524.webp","PQo":"assets/39ee4340d1a2d7c.webp","vPQr":"assets/f88006382b57d83.webp","PQr":"assets/3f56712c88cf038.webp","vP5d":"assets/07c772f8d59c3b9.webp","P5d":"assets/2e9628c48288290.webp","vP1n":"assets/45e52a084fdc9ac.webp","P1n":"assets/da7a1fff1a3ffd6.webp","vP2n":"assets/d8b14df6dbfb83b.webp","P2n":"assets/72236c20b03db6c.webp","vP5n":"assets/1a507ab887543eb.webp","P5n":"assets/fad4d5d95c35ef1.webp","vP7n":"assets/3b24b80d1a565b7.webp","P7n":"assets/669cde28cfabbbf.webp","vPAn":"assets/bd1e66a8fc8b19f.webp","PAn":"assets/8c1bd0709988dcd.webp","vPVn":"assets/3cc994a7625e167.webp","PVn":"assets/00ef5606df66fc4.webp","ta":"assets/a0e63e5912a5c2d.webp","A1":"assets/ffa25b6a14ea06b.webp","r0":"assets/2f02e008fc17d24.webp","r1":"assets/bd6bdeb576c4984.webp","r2":"assets/15f417c396c18ed.webp","r3":"assets/1c5f9fa05efa213.webp","r4":"assets/87f76316d1b3b89.webp","r5":"assets/69dac3d2e4cdc6a.webp","r6":"assets/cd6a42b2aaa0b43.webp","r7":"assets/ddb630f55883bd3.webp","r8":"assets/936abe014e48c52.webp","r9":"assets/8e9c99a00600f6a.webp","r10":"assets/07a68eeee3657e0.webp","r11":"assets/be29fa9ef383f13.webp","r12":"assets/fda490f65e24b01.webp"},"positions":{"PE":[4.559,0.61,1.487,-0.259362],"P1":[3.08,1.906,1.44,-1.39312],"P4":[1.7,0.72,1.143,0.0],"P3":[-0.541,1.947,1.391,1.570796],"P2":[5.69,1.136,1.46,1.343372],"P5":[8.791,0.68,1.426,0.394563],"P6":[8.63,-0.193,1.237,-2.242847],"PD":[4.917,4.812,1.41,-2.894223],"P7":[2.376,6.536,1.382,-0.388903],"P9":[3.091,5.335,1.356,2.365669],"PB":[1.847,5.175,1.36,-2.756393],"P8":[7.033,6.061,1.368,0.354732],"PA":[6.924,4.731,1.353,2.21655],"PC":[4.502,7.776,1.357,-0.028138],"P0":[4.708,2.481,1.435,-0.729329],"PT":[0.77,2.104,1.389,2.527227],"PF":[7.255,1.273,1.436,-2.271226],"PK":[9.318,1.007,1.388,1.705118],"PH":[4.627,6.249,1.416,-1.272935],"PM":[0.383,7.394,1.321,-0.614792],"PS":[8.18,4.372,1.323,1.76268],"PQ":[9.052,6.883,1.369,-1.079343],"PV":[5.546,0.266,1.202,0.46876],"PJ":[7.677,3.707,1.231,-3.119562]},"panoNames":{"PE":"从入户门到客厅与餐厅","P1":"客厅中央","P4":"坐在沙发看电视","P3":"窗边单椅旁","P2":"餐边柜与折叠桌","P5":"灶前与长窗","P6":"洗衣机前","PD":"走廊与展柜","P7":"主卧床尾","P9":"衣帽间转角","PB":"主卫干区","P8":"次卧入口","PA":"书桌和钢琴之间","PC":"客卫镜前","P0":"展示柜转角","PT":"茶几与阳台之间","PF":"餐厨门口","PK":"长窗与水槽前","PH":"卧室间的走道","PM":"主卧窗边","PS":"飘窗书桌前","PQ":"次卧窗边","PV":"餐桌坐席","PJ":"琴凳坐席"},"rooms":[{"name":"客厅","id":"living","pan":["P1","PT","P4"],"cover":"r0"},{"name":"玄关","id":"entry","pan":["PE"],"cover":"r1"},{"name":"阳台","id":"window","pan":["P3"],"cover":"r2"},{"name":"餐厅","id":"dining","pan":["P2","PF","PV"],"cover":"r3"},{"name":"厨房","id":"kitchen","pan":["P5","PK"],"cover":"r4"},{"name":"家政区","id":"utility","pan":["P6"],"cover":"r5"},{"name":"走廊","id":"hall","pan":["PD","P0","PH"],"cover":"r6"},{"name":"主卧","id":"master","pan":["P7","PM"],"cover":"r7"},{"name":"衣帽间","id":"closet","pan":["P9"],"cover":"r8"},{"name":"主卫","id":"ensuite","pan":["PB"],"cover":"r9"},{"name":"次卧","id":"second","pan":["P8","PQ"],"cover":"r10"},{"name":"书房","id":"study","pan":["PA","PS","PJ"],"cover":"r11"},{"name":"客卫","id":"guest","pan":["PC"],"cover":"r12"}],"panVariants":{"P1o":["O02","打开电视柜",[1.828,3.5,1.23]],"PEo":["OE1","打开玄关柜",[3.839,0.554,0.637]],"PEb":["OE2","拉出换鞋凳",[4.188,0.861,0.377]],"P3o":["OV0","打开阳台柜",[-0.788,0.446,1.397]],"P4o":["O02","打开电视柜",[1.862,3.525,1.47]],"P2o":["OD9","打开餐边柜",[6.762,1.855,1.304]],"P2d":["24","合上双扇移门",[7.581,0.765,1.305]],"P5o":["OK4","打开灶台柜",[8.465,2.314,1.211]],"P6o":["OU2","打开洗烘上柜",[7.994,-0.861,2.18]],"P7o":["OH1","打开跨门柜",[3.43,7.368,2.226]],"P6w":["OJ1","打开洗衣机",[7.988,-0.671,0.476]],"PVi":["OJ2","打开冰箱",[5.9,1.85,1.1]],"P9o":["OC1","打开衣柜",[3.763,5.599,1.279]],"P8o":["O63","打开衣柜",[6.156,7.095,1.254]],"PAo":["O72","打开书柜",[6.079,3.582,1.349]],"PSo":["OW2","拉开书桌抽屉",[9.231,4.228,0.739]],"PBo":["O81","拉开洗面柜",[1.987,4.315,0.632]],"PCo":["O85","拉开洗面柜",[3.863,7.816,0.68]],"PKo":["OK2","打开水槽柜",[9.984,0.828,0.545]],"P8r":["R63","衣柜右侧",[6.156,7.916,1.254]],"P9r":["RC1","衣柜右侧",[3.763,5.057,1.279]],"PEt":["31","餐桌单折",[6.4,0.345,0.758]],"PEf":["32","餐桌全圆",[6.343,0.545,0.758]],"PFt":["31","餐桌单折",[6.4,0.345,0.758]],"PFf":["32","餐桌全圆",[6.343,0.545,0.758]],"P0o":["OL6","打开展柜",[4.218,3.568,1.339]],"PVo":["OD9","打开餐边柜",[6.451,1.84,1.437]],"PJo":["O72","打开书柜",[6.236,3.587,1.412]],"PMc":["OH1","跨门柜",[3.405,7.656,1.76]],"PQo":["O63","打开衣柜",[6.154,7.34,1.393]],"PQr":["R63","衣柜右侧",[6.154,7.34,1.393]],"P5d":["24","合上双扇移门",[7.575,0.912,1.321]],"P1n":["01","夜景",null],"P2n":["01","夜景",null],"P5n":["01","夜景",null],"P7n":["01","夜景",null],"PAn":["01","夜景",null],"PVn":["01","夜景",null]}};
+const data={"hosted":true,"urls":{"vPE":"assets/371cbc13b33d051.webp","PE":"assets/6f8f2bf5839b0ae.webp","vP1":"assets/66a9eddc738f05f.webp","P1":"assets/4c09b253343c7a9.webp","vP4":"assets/b3b20773a8a86cc.webp","P4":"assets/2f8111b5b5fa04d.webp","vP3":"assets/6ed84f034340fa9.webp","P3":"assets/68b166439ea9e86.webp","vP2":"assets/0093a75c6f85d7f.webp","P2":"assets/ecf1d80f6613390.webp","vP5":"assets/0b7d1e5b22d8369.webp","P5":"assets/bd5d9c1ce5dc6fe.webp","vP6":"assets/61918b6de507fb7.webp","P6":"assets/9e218275c64edec.webp","vPD":"assets/5c39aeb57740f60.webp","PD":"assets/76ab54b2e44bdc4.webp","vP7":"assets/f140fcd653d3531.webp","P7":"assets/9cdbf46f9dcf218.webp","vP9":"assets/6c42ea6cb871c3e.webp","P9":"assets/66b44040b50d6ef.webp","vPB":"assets/4ebd3b05dbde5e5.webp","PB":"assets/e5d45d5afb8e288.webp","vP8":"assets/3a90ce6b01b6a14.webp","P8":"assets/3cf5df6e5b4a12b.webp","vPA":"assets/e69984f7887a6a8.webp","PA":"assets/da62ace2686befb.webp","vPC":"assets/15e4e4500a8f194.webp","PC":"assets/d8897f26db872fd.webp","vP0":"assets/7d915bb6d10a10a.webp","P0":"assets/af906e07fdddb22.webp","vPT":"assets/14eb986191f1df6.webp","PT":"assets/3d3a981ff535123.webp","vPF":"assets/1e83f0c5fabd564.webp","PF":"assets/8b4f28b1d3cd462.webp","vPK":"assets/380192ea3258547.webp","PK":"assets/df6c82db4540822.webp","vPH":"assets/50cd31866f0290a.webp","PH":"assets/c9e359679033e06.webp","vPM":"assets/ebf5338ce41cd45.webp","PM":"assets/6f7de72354b1bfe.webp","vPS":"assets/a06589a15c4002d.webp","PS":"assets/949753ec9b309b3.webp","vPQ":"assets/980763fd4193a2b.webp","PQ":"assets/5b22538993c2449.webp","vPV":"assets/5782b7a21a91297.webp","PV":"assets/d08d6ef00b23911.webp","vPJ":"assets/d6e478c655eec82.webp","PJ":"assets/2261785b7480af9.webp","vP1o":"assets/ba0a5c62d86718f.webp","P1o":"assets/d9e6a7b373082f6.webp","vPEo":"assets/52785de1399f5e0.webp","PEo":"assets/c647b9214ceb4c3.webp","vPEb":"assets/adaffff02dbc044.webp","PEb":"assets/5eba8f3c905309e.webp","vP3o":"assets/feb66acb4dd65a3.webp","P3o":"assets/ea32b23f8f6dbd5.webp","vP4o":"assets/eb32d0e4f2c8df5.webp","P4o":"assets/ce717ff68159d17.webp","vP2o":"assets/f6ab608a3d24eaf.webp","P2o":"assets/ea2aeb35b6cc142.webp","vP2d":"assets/3e539cce70b1efe.webp","P2d":"assets/19a03fe1bc81721.webp","vP5o":"assets/e966a4fe93102c4.webp","P5o":"assets/297b3eefff4a08e.webp","vP6o":"assets/f5c17ca594289d0.webp","P6o":"assets/40613732ae18612.webp","vP7o":"assets/a2e58b82e1d0c42.webp","P7o":"assets/a69e473a21c867c.webp","vP6w":"assets/e7cffa760a9eb86.webp","P6w":"assets/6b8dac865f042f8.webp","vPVi":"assets/7a30b62da5e3c14.webp","PVi":"assets/11b35369245d0f6.webp","vP9o":"assets/e7df480ea8beeae.webp","P9o":"assets/b889f2b92fb31bd.webp","vP8o":"assets/385c1de905bd320.webp","P8o":"assets/ba808760f5d66cd.webp","vPAo":"assets/f9014e9ee6f448a.webp","PAo":"assets/b9b5aa6d1299ba3.webp","vPSo":"assets/07ea5578564c549.webp","PSo":"assets/0d855c1c0249cca.webp","vPBo":"assets/5ad98ee063234cd.webp","PBo":"assets/99b3e2f7455496d.webp","vPCo":"assets/218af598250a5ea.webp","PCo":"assets/29474f31548ccda.webp","vPKo":"assets/92206cbb8eae7bd.webp","PKo":"assets/0cc26875252a37f.webp","vP8r":"assets/bf0962f8952b133.webp","P8r":"assets/8b9a811ff715b77.webp","vP9r":"assets/b836cf685f0904f.webp","P9r":"assets/affc1a0b472cfc0.webp","vPEt":"assets/a5e1196c0ca7dc8.webp","PEt":"assets/70df3877f09a698.webp","vPEf":"assets/cb3d307580b0b36.webp","PEf":"assets/efc174aa65edc71.webp","vPFt":"assets/1f0bb41d7acabac.webp","PFt":"assets/06d04df9e7f6331.webp","vPFf":"assets/64ede5949a2f106.webp","PFf":"assets/85b58420a8304fd.webp","vP0o":"assets/48ddb1763bcd45e.webp","P0o":"assets/55fb84dee19d2fd.webp","vPVo":"assets/aebe7ebb834e5b5.webp","PVo":"assets/88328ed5bbb11ac.webp","vPJo":"assets/584695025fc8ecd.webp","PJo":"assets/9715942350fb2ca.webp","vPMc":"assets/a500884e1d034a5.webp","PMc":"assets/9dcd2b7801cb062.webp","vPQo":"assets/67b965be7fa2e4b.webp","PQo":"assets/3383cc357e51d58.webp","vPQr":"assets/69552bd1a4a7241.webp","PQr":"assets/b2631ee6ef80274.webp","vPBh":"assets/43e979094f0b7eb.webp","PBh":"assets/589ce149909dbb3.webp","vP5d":"assets/75da9f82f9b972b.webp","P5d":"assets/5d1a9bf779c65b9.webp","vP1n":"assets/012d1dcc5fad60d.webp","P1n":"assets/1615baf165bf67a.webp","vP1s":"assets/6f8adfe5ceeefba.webp","P1s":"assets/19374bbd1c556ea.webp","L5":"assets/76f9bf269e74a51.webp","woodL5":"assets/ade10320607b9d6.webp","C8":"assets/5f0fa2e478eda98.webp","OC8":"assets/f5d724187e14fb1.webp","C9":"assets/c358ae19b88adbf.webp","RC9":"assets/d9282020ea08af9.webp","T9":"assets/e074deb612e8c8e.webp","OT9":"assets/412a52f8c97eca3.webp","RT9":"assets/5c24acd7f01d332.webp","ta":"assets/6d95578c1507d25.webp","A1":"assets/41020a07a6084c9.webp","r0":"assets/ee1c05c1dbf94ed.webp","r1":"assets/a028c48b39f11ef.webp","r2":"assets/60b88605b10568b.webp","r3":"assets/4182e848c1106f3.webp","r4":"assets/82a37b056c5eaac.webp","r5":"assets/dc92dade1421300.webp","r6":"assets/9bee9c8d4389758.webp","r7":"assets/e2186910c2371d4.webp","r8":"assets/8ae96feb8b62352.webp","r9":"assets/e13ade89a09b93f.webp","r10":"assets/34a53017108f8eb.webp","r11":"assets/92328b56615d31a.webp","r12":"assets/d27b1d60b7bd21c.webp"},"positions":{"PE":[4.559,0.61,1.487,-0.259362],"P1":[3.08,1.906,1.44,-1.39312],"P4":[1.7,0.72,1.143,0.0],"P3":[-0.541,1.947,1.391,1.570796],"P2":[5.69,1.136,1.46,1.343372],"P5":[8.791,0.68,1.426,0.394563],"P6":[8.63,-0.193,1.237,-2.242847],"PD":[4.917,4.812,1.41,-2.894223],"P7":[2.376,6.536,1.382,-0.388903],"P9":[3.091,5.335,1.356,2.365669],"PB":[1.847,5.175,1.36,-2.756393],"P8":[7.033,6.061,1.368,0.354732],"PA":[6.924,4.731,1.353,2.21655],"PC":[4.502,7.776,1.357,-0.028138],"P0":[4.708,2.481,1.435,-0.729329],"PT":[0.77,2.104,1.389,2.527227],"PF":[7.255,1.273,1.436,-2.271226],"PK":[9.318,1.007,1.388,1.705118],"PH":[4.627,6.249,1.416,-1.272935],"PM":[0.383,7.394,1.321,-0.614792],"PS":[8.18,4.372,1.323,1.76268],"PQ":[9.052,6.883,1.369,-1.079343],"PV":[5.546,0.266,1.202,0.46876],"PJ":[7.677,3.707,1.231,-3.119562]},"panoNames":{"PE":"从入户门到客厅与餐厅","P1":"客厅中央","P4":"坐在沙发看电视","P3":"窗边单椅旁","P2":"餐边柜与折叠桌","P5":"灶前与长窗","P6":"洗衣机前","PD":"走廊与展柜","P7":"主卧床尾","P9":"衣帽间转角","PB":"主卫干区","P8":"次卧入口","PA":"书桌和钢琴之间","PC":"客卫镜前","P0":"展示柜转角","PT":"茶几与阳台之间","PF":"餐厨门口","PK":"长窗与水槽前","PH":"卧室间的走道","PM":"主卧窗边","PS":"飘窗书桌前","PQ":"次卧窗边","PV":"餐桌坐席","PJ":"琴凳坐席"},"rooms":[{"name":"客厅","id":"living","pan":["P1","PT","P4"],"cover":"r0"},{"name":"玄关","id":"entry","pan":["PE"],"cover":"r1"},{"name":"阳台","id":"window","pan":["P3"],"cover":"r2"},{"name":"餐厅","id":"dining","pan":["P2","PF","PV"],"cover":"r3"},{"name":"厨房","id":"kitchen","pan":["P5","PK"],"cover":"r4"},{"name":"家政区","id":"utility","pan":["P6"],"cover":"r5"},{"name":"走廊","id":"hall","pan":["PD","P0","PH"],"cover":"r6"},{"name":"主卧","id":"master","pan":["P7","PM"],"cover":"r7"},{"name":"衣帽间","id":"closet","pan":["P9"],"cover":"r8"},{"name":"主卫","id":"ensuite","pan":["PB"],"cover":"r9"},{"name":"次卧","id":"second","pan":["P8","PQ"],"cover":"r10"},{"name":"书房","id":"study","pan":["PA","PS","PJ"],"cover":"r11"},{"name":"客卫","id":"guest","pan":["PC"],"cover":"r12"}],"panVariants":{"P1o":["O02","打开电视柜",[1.828,3.5,1.23]],"PEo":["OE1","打开玄关柜",[3.839,0.554,0.637]],"PEb":["OE2","拉出换鞋凳",[4.188,0.861,0.377]],"P3o":["OV0","打开阳台柜",[-0.788,0.446,1.397]],"P4o":["O02","打开电视柜",[1.862,3.525,1.47]],"P2o":["OD9","打开餐边柜",[6.762,1.855,1.304]],"P2d":["24","合上双扇移门",[7.581,0.765,1.305]],"P5o":["OK4","打开灶台柜",[8.465,2.314,1.211]],"P6o":["OU2","打开洗烘上柜",[7.994,-0.861,2.18]],"P7o":["OH1","打开跨门柜",[3.43,7.368,2.226]],"P6w":["OJ1","打开洗衣机",[7.988,-0.671,0.476]],"PVi":["OJ2","打开冰箱",[5.9,1.85,1.1]],"P9o":["OC1","长衣区平开门",[3.81,5.478,1.29]],"P8o":["O63","双层挂衣",[6.156,6.997,1.29]],"PAo":["O72","打开书柜",[6.079,3.582,1.349]],"PSo":["OW2","拉开书桌抽屉",[9.231,4.228,0.739]],"PBo":["O81","拉开洗面柜",[1.987,4.315,0.632]],"PCo":["O85","拉开洗面柜",[3.863,7.816,0.68]],"PKo":["OK2","打开水槽柜",[9.984,0.828,0.545]],"P8r":["R63","叠放与长衣",[6.156,7.738,1.264]],"P9r":["RC1","短衣区平开门",[3.018,4.413,1.2]],"PEt":["31","餐桌单折",[6.4,0.345,0.758]],"PEf":["32","餐桌全圆",[6.343,0.545,0.758]],"PFt":["31","餐桌单折",[6.4,0.345,0.758]],"PFf":["32","餐桌全圆",[6.343,0.545,0.758]],"P0o":["OL6","打开展柜",[4.218,3.568,1.339]],"PVo":["OD9","打开餐边柜",[6.451,1.84,1.437]],"PJo":["O72","打开书柜",[6.236,3.587,1.412]],"PMc":["OH1","跨门柜",[3.405,7.656,1.76]],"PQo":["O63","双层挂衣",[6.154,6.99,1.306]],"PQr":["R63","叠放与长衣",[6.154,7.738,1.295]],"PBh":["OS8","收起淋浴凳",[0.2,4.754,0.515]],"P5d":["24","合上双扇移门",[7.575,0.912,1.321]],"P1n":["01","夜景",null],"P1s":["L12","原木扶手试摆",[2.024,0.425,0.456]]}};
 'use strict';
 const $=id=>document.getElementById(id);
 const glyph=(key,cls='')=>'<svg aria-hidden="true" class="'+cls+'"><use href="#g-'+key+'"/></svg>';
@@ -478,7 +509,7 @@ function cpuView(canvas){
 }
 const walk=(()=>{
  const ui=id=>$('wc-'+id), root=$('walk'), layer=ui('stage'), modal=ui('modal');
- const panes=['pick','floor','assist','sharepanel'], drawer=ui('veil');
+ const panes=['pick','floor','assist','sharepanel','elevation'], drawer=ui('veil');
  const deg=Math.PI/180,norm=normrad,cameras=data.positions,moves=data.panVariants;
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  const owns=(dict,k)=>Object.prototype.hasOwnProperty.call(dict,k);
@@ -488,12 +519,12 @@ const walk=(()=>{
  const startYaw=k=>yawBy[k]||0;
  const focal={
    PV:['看餐桌',[6.39,.30,.82]],PJ:['看琴键',[7.654,3.242,.827]],
-   P1:['实木沙发',[1.705,.415,.704]],P4:['看向阳台',[-.651,2.147,1.152]],P3:['阅读角',[-.81,3.14,.73]],
+   P1:['看沙发',[2.024,.425,.456]],P4:['看向阳台',[-.651,2.147,1.152]],P3:['阅读角',[-.81,3.14,.73]],
    PT:['电视墙',[1.872,3.606,1.383]],PE:['看向餐厅',[6.393,.414,.956]],P0:['四格展柜',[4.19,3.43,1.42]],
    P5:['长窗水槽',[10.05,.804,.98]],PK:['看灶台',[8.38,2.081,1.286]],
-   P6:['扫地机',[10.125,-.994,.332]],P7:['看窗边',[-.052,8.261,.794]],PM:['看矮墙',[-.516,8.055,.399]],
+   P6:['看窗边',[9.981,-1.08,1.07]],P7:['看窗边',[-.052,8.261,.794]],PM:['看矮墙',[-.516,8.055,.399]],
    PQ:['看床头',[7.67,8.427,.974]],PA:['看钢琴',[7.75,2.907,1.148]],PS:['门边柜',[6.09,3.237,1.32]],
-   PB:['洗澡凳',[.199,4.79,.431]],PC:['看花洒',[4.12,8.762,1.493]]
+   PB:['看坐凳',[.225,4.754,.43]],PC:['看花洒',[4.12,8.762,1.493]]
  };
  const pitchBy={PE:-6,P1:-9,PV:-2,PJ:-25,P3:-6,PT:-8,P4:-4,P2:-7,PF:-16,P5:-9,PK:-22,P6:-22,P0:-5,PD:-5,PH:-5,P7:-8,PM:-9,P9:-7,PB:-12,P8:-7,PQ:-16,PA:-8,PS:-12,PC:-9};
  const sequence=['P1','PT','P3','P4','P1','PE','PV','P2','PF','P5','PK','P6','P5','PF','P2','P0','PD','PA','PJ','PS','PA','PD','PH','P8','PQ','P8','PH','PC','PH','P7','PM','P7','P9','PB','P9','P7','PH','PD','P0'];
@@ -629,7 +660,9 @@ const walk=(()=>{
    const [x,y,z,h]=nowBase(),[a,b,c]=target;
    const aim=localAngle(a,b),dy=Math.atan2(c-z,Math.hypot(a-x,b-y));
    if(preserve&&Math.abs(norm(aim-yaw))<.25&&Math.abs(dy-pitch)<.28)return;
-   const y0=yaw,p0=pitch,fy=norm(aim-y0),fp=dy-p0,f0=fov,ff=Math.max(fov,naturalFov())-fov;
+   const sofa=scene==='P1'&&target[0]===2.024;
+   const fitView=sofa?(innerHeight>innerWidth?111:78):naturalFov();
+   const y0=yaw,p0=pitch,fy=norm(aim-y0),fp=dy-p0,f0=fov,ff=Math.max(fov,fitView)-fov;
    const begin=performance.now(),duration=reduce.matches?0:clamp(Math.max(Math.abs(fy),Math.abs(fp))*190,210,485);
    if(aimId)cancelAnimationFrame(aimId);
    function step(t){
@@ -741,7 +774,7 @@ const walk=(()=>{
       const el=keyb('<span class="wc-name">'+caption+'</span><span class="wc-ring"></span>',()=>follow(to),'走到'+panoLabel(to),{class:'wc-marker','data-to':to});
       el.hidden=true;path.append(el);
       const dist=Math.hypot(x1-x,y1-y);
-      return {to,el,angle:a,slope:-clamp(.34+.24/Math.max(.69,dist),.33,.55),dist}
+      return {to,el,angle:a,slope:scene==='P1'&&to==='P4'?-.96:-clamp(.34+.24/Math.max(.69,dist),.33,.55),dist}
    }).sort((a,b)=>a.dist-b.dist)
  }
  function updateActions(){
@@ -758,7 +791,7 @@ const walk=(()=>{
        add(v?'':'round',t,base+v,()=>switchVariant(v,true))
      }
    }else if(has('r')){
-     for(const [v,t] of [['','关柜'],['o','开左侧'],['r','开右侧']]){
+     for(const [v,t] of [['','关柜'],['o',base==='P9'?'开长衣柜':'双层挂衣'],['r',base==='P9'?'开短衣柜':'叠放和长衣']]){
        add(v?'':'box',t,base+v,()=>switchVariant(v))
      }
    }else if(has('o')){
@@ -766,7 +799,7 @@ const walk=(()=>{
      const back=label.startsWith('拉开')?'收起抽屉':'关柜';
      add('box',suffix==='o'?back:label,base+'o',()=>switchVariant(suffix==='o'?'':'o'))
    }
-   for(const [v,a,b] of [['b','换鞋凳','收回凳'],['w','开洗衣机门','关洗衣机门'],['i','开冰箱','关冰箱']]){
+   for(const [v,a,b] of [['h','收起淋浴凳','放下淋浴凳'],['b','换鞋凳','收回凳'],['w','开洗衣机门','关洗衣机门'],['i','开冰箱','关冰箱']]){
      if(has(v))add('box',suffix===v?b:a,base+v,()=>switchVariant(suffix===v?'':v))
    }
    if(has('c'))add('box',suffix==='c'?'关跨门柜':'开跨门柜',base+'c',()=>switchVariant(suffix==='c'?'':'c'));
@@ -776,6 +809,8 @@ const walk=(()=>{
      const inView=()=>Math.abs(norm(localAngle(focus[0],focus[1])-yaw))<.32&&Math.abs(Math.atan2(focus[2]-cameras[base][2],Math.hypot(focus[0]-cameras[base][0],focus[1]-cameras[base][1]))-pitch)<.29;
      add('location',t,'_view',()=>{quiet();hideGuide();if(inView())reset();else navFocus(focus)})
    }
+   if(data.urls?.T9&&['P8','PQ','P9','P1'].includes(base))add('','看正面','_elevation',()=>open('elevation'));
+   if(has('s'))add('',suffix==='s'?'换回软扶手':'试木扶手',base+'s',()=>switchVariant(suffix==='s'?'':'s'));
    if(has('n'))add(suffix==='n'?'sun':'moon',suffix==='n'?'日景':'夜景',base+'n',()=>switchVariant(suffix==='n'?'':'n'));
    bar.classList.toggle('four',all.length>=4);bar.classList.toggle('five',all.length===5);
    bar.replaceChildren(...all)
@@ -807,6 +842,11 @@ const walk=(()=>{
     let face;
     if(route.length===5&&route.slice(2).every(n=>Number.isFinite(+n))){
       face=[norm(clamp(+route[2],-180,180)*deg),clamp(+route[3],-84,84)*deg,clamp(+route[4],29,112)]
+    }
+    let quick=route.length===3&&route[2]==='look'&&focal[station(tgt)];
+    if(quick){
+       const [x,y,z,h]=cameras[station(tgt)],[a,b,c]=quick[1];
+       face=[norm(Math.atan2(a-x,b-y)-h),Math.atan2(c-z,Math.hypot(a-x,b-y)),station(tgt)==='P1'?(innerWidth>innerHeight?78:111):(innerWidth>innerHeight?70:101)];
     }
     enter(tgt,face,true)
  }
@@ -898,6 +938,7 @@ const walk=(()=>{
     let aim=v?tgt:table?scene+'t':key;
     if(table&&v==='')aim=scene+'t';
     const ok=await change(tgt,{kind:'flip',aim});
+    if(ok&&tgt==='P1s')tip('暖白坐垫配原木扶手 · 本机位试摆',2200);
     if(table&&ok){
        const text={t:'单折　·　进深约 1.20 米',f:'全圆　·　直径 1.50 米，餐桌向外移动','':'双折　·　进深约 91 厘米'};
        tip(text[v])
@@ -927,7 +968,7 @@ const walk=(()=>{
    const place=room=>room.id===data.rooms[panoRoom(scene||'P1')].id;
    const jump=k=>{dismiss();change(k)};
    const holder=ui('list'),loc=ui('locations'),pins=ui('marks'),index=ui('room-index');
-   const names={pick:'选一个房间',floor:'全屋平面',assist:'漫游说明',sharepanel:'分享当前视角'};
+   const names={pick:'选一个房间',floor:'全屋平面',assist:'漫游说明',sharepanel:'分享当前视角',elevation:scene==='P1'?'白色实木沙发':scene==='P9'?'衣帽间 · 两面正视':'次卧 · 五扇平开门'};
    ui('panel-title').textContent=names[panel];
    if(panel==='pick'){
      const r=data.rooms[panoRoom(scene||'P1')];
@@ -952,6 +993,28 @@ const walk=(()=>{
         el.onfocus=el.onmouseenter;el.onblur=el.onmouseleave;
         return el
      }))
+   }
+   if(panel==='elevation'){
+      const sofa=scene==='P1',two=scene==='P9';
+      const modes=sofa?[['软扶手',['L5'],'暖白软包，橡木底座。宽约 270 厘米。'],['原木扶手',['woodL5'],'外露侧栅，白色坐垫。宽约 283 厘米。']]:
+        two?[['合上柜门',['C8','C9'],'两组平开门柜均深约 55 厘米。'],['看柜内',['OC8','RC9'],'左图为长衣和叠放区，右图为短衣和内抽。']]:
+        [['合上柜门',['T9'],'门边五扇窄门，床头留置物格。'],['双层挂衣',['OT9'],'上下挂短衣，顶柜留给换季物品。'],['叠放和长衣',['RT9'],'中间放层板与收纳篮，床侧留长衣位。']];
+      const sel=sofa?(key==='P1s'?1:0):two?1:key.endsWith('o')?1:key.endsWith('r')?2:0;
+      const buttons=ui('elevation-modes'),box=ui('elevation-images');
+      ui('elevation').dataset.style=sofa?'sofa':two?'pair':'single';
+      const pickMode=i=>{
+        const [title,pics,note]=modes[i];
+        box.replaceChildren(...pics.map((k,j)=>{
+          const im=new Image();
+          im.src=url(k);im.alt=two?(j?'短衣侧':'长衣侧')+title:title;im.draggable=false;
+          if(two)im.style.maxWidth=j?'44%':'55%';
+          return im;
+        }));
+        for(let j=0;j<buttons.childElementCount;j++)buttons.children[j].setAttribute('aria-pressed',String(i===j));
+        ui('elevation-note').textContent=note
+      };
+      buttons.replaceChildren(...modes.map(([name],i)=>keyb(name,()=>pickMode(i),name)));
+      pickMode(sel)
    }
    if(panel==='sharepanel')ui('copy-url').value=shareURL()
  }
